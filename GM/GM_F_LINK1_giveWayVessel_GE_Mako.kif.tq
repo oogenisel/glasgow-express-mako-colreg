@@ -1,0 +1,88 @@
+;; Glasgow Express - Mako (ATSB MO-2017-007), variant F: chain B with Mako taken to be engaged in fishing.
+;; Rule 18(a): Glasgow Express gives way, on a third ground.
+;; Course project CS4340, not a test of the repository: it uses development/COLREG.kif
+;; and the conventions of tests/COLREG (see its README for chains, STEP and LINK).
+;; A proof of this test counts only if each of the tests named under 'Lemmas'
+;; has been proved.
+;; Expected: Theorem.
+(note GM_F_LINK1_giveWayVessel_GE_Mako)
+(category general)
+(minLang tff)
+(time 60)
+(file COLREG.kif)
+
+;; Facts of the scenario, 12 August 2017, 2234 AEST (TimeNow)
+(instance TimeNow TimeInterval)
+(instance GlasgowExpress WaterVehicle)
+(attribute GlasgowExpress PowerDrivenVessel)
+(attribute GlasgowExpress NoSpecialStatus)
+(attribute GlasgowExpress OwnVessel)
+;; the transit of Glasgow Express
+(instance Transit1 Translocation)
+;; thresholds of own vessel (ASSUMPTIONS: the report gives none)
+;; 2.0 NM, as in the tests of the repository
+(cpaThresh GlasgowExpress Transit1 2.0)
+;; ASSUMPTION: 20 minutes, as in Timberlake's generated TFF
+(cpaTThresh GlasgowExpress Transit1 20.0)
+(clearanceThresh GlasgowExpress Transit1 2.0)
+(actionTThresh GlasgowExpress Transit1 4.0)
+(extremisTThresh GlasgowExpress Transit1 1.5)
+
+(instance Mako WaterVehicle)
+(attribute Mako PowerDrivenVessel)
+;; CONTESTED STATUS (variant F): Mako is taken to be engaged in fishing, as her
+;; deck lights might suggest. The report finds she was transiting and not
+;; engaged in fishing (ATSB p. 1, p. 11).
+(attribute Mako VesselEngagedInFishing)
+(attribute Mako TargetVessel)
+;; the transit of Mako
+(instance Transit2 Translocation)
+;; at 2234 the vessels were 3 NM apart and clearly visible to each other (ATSB p. 7)
+(mutuallyVisibleAtTime GlasgowExpress Mako TimeNow)
+(concurrentTranslocationAtTime GlasgowExpress Mako TimeNow)
+(rangeBetweenVessels GlasgowExpress Mako 3.0 TimeNow)
+
+;; Glasgow Express: course 299, about 12 knots (ATSB p. 7)
+(courseOverGround GlasgowExpress 299.0 TimeNow)
+(speedOverGround GlasgowExpress 12.0 TimeNow)
+;; Mako: about 6 knots (ATSB p. 7)
+(speedOverGround Mako 6.0 TimeNow)
+;; Mako 2.5 points (28 degrees) on the starboard bow; bearing unchanged on the
+;; radar for at least 25 minutes (ATSB p. 3, p. 10)
+(relativeBearingTo GlasgowExpress Mako 28.0 TimeNow)
+;; DISPUTED PREMISE (version B): Mako's course was about 210 (ATSB p. 7).
+(courseOverGround Mako 210.0 TimeNow)
+;; cpa and cpat computed from range, bearing, courses and speeds. The report
+;; gives the collision at 2246, 12 minutes later (ATSB p. 3, p. 7); the
+;; computed 13.5 minutes differs because the speeds are 'about'.
+(cpa GlasgowExpress Mako 0.06 TimeNow)
+(cpat GlasgowExpress Mako 13.5 TimeNow)
+
+;; Record (ASSUMPTION): at the instant before, no overtaking duty was proved in
+;; either direction. Both vessels had been settled on course and speed for at
+;; least 2 hours (ATSB p. 7). A real ship has no state memory that supplies this;
+;; variant H replaces it.
+(not (wasOvertaking GlasgowExpress Mako TimeNow))
+(not (wasOvertaking Mako GlasgowExpress TimeNow))
+
+;; Assessments (inputs). Glasgow Express's own assessments as a vessel that
+;; gives way: ASSUMPTION, open water about 15 NM offshore (ATSB p. 7), so the
+;; circumstances admit that she avoids crossing ahead of Mako (Rule 15).
+(assessmentSource GlasgowExpress Mako OwnAssessment TimeNow)
+(canAvoidCrossingAhead GlasgowExpress Mako TimeNow)
+;; Own vessel's estimate of Mako's assessment as a stand-on vessel (MODEL
+;; ASSUMPTION): no give-way failure was apparent to Mako, and collision could
+;; still be avoided by Glasgow Express alone. The report says Mako's deckhand had
+;; not seen the ship (ATSB p. 3); that does not show either assessment.
+(assessmentSource Mako GlasgowExpress AttributedAssessment TimeNow)
+(not (giveWayFailureApparent GlasgowExpress Mako TimeNow))
+(not (collisionUnavoidableByGiveWayAlone GlasgowExpress Mako TimeNow))
+
+;; Lemmas: results of other tests of the chain, given as facts
+;; proved by GM_F_STEP1_riskOfCollision_GE_Mako
+(riskOfCollision GlasgowExpress Mako TimeNow)
+;; proved by GM_F_STEP2_not_overtakingDuty_Mako_GE
+(not (overtakingDuty Mako GlasgowExpress TimeNow))
+
+(query (giveWayVessel GlasgowExpress Mako TimeNow))
+(answer yes)
