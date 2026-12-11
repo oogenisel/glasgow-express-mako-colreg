@@ -1,5 +1,7 @@
 # Glasgow Express – Mako: a COLREG.kif case study
 
+> **Note.** This file describes the case facts and the development runs made with command-line tools (sigma-rs and Vampire) on 1 December 2026. The logs, logged test versions and check files it mentions (`logs/`, `tests_as_logged/`, `check_logic.sh`, `gm_results.json`) are not included in this repository. The outcomes reported in the paper come from the SigmaKEE and SystemOnTPTP runs recorded in [`../proofs`](../proofs) and summarized in [`../results.csv`](../results.csv).
+
 Supplementary material for the paper:
 
 > Jonathan Goohs, Onur Orkut Genisel, and Benjamin Schwierking. *The Open World Model as a Commons: What a Collision Reconstruction Shows About Challenging a Decision.* CS4340 Trustworthy and Responsible AI, Naval Postgraduate School, December 2026.
