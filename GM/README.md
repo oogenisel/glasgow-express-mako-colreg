@@ -41,7 +41,9 @@ Every test has all of these. The facts of the two versions differ in one premise
 
 Copy this folder to `tests/GM` of a SUMO clone, put `COLREG.kif` in `development/`, and use the commands of `tests/COLREG/README.md` with `tests/GM` in place of `tests/COLREG`.
 
-## What was run, and with what
+## Development runs (command line)
+
+These runs were made during development and are separate from the SigmaKEE and SystemOnTPTP runs that the paper reports. The records of those runs are in [`../proofs`](../proofs), and their outcomes are in [`../results.csv`](../results.csv).
 
 SUMO at commit 922a869, sigma-rs 2.3.1 (ea4c0be, built with features `ask,parallel`, subprocess backend), Vampire 5.0.1, Linux x86-64, 1 December 2026. Each command was run once on the whole folder; the portfolio was also run once before on the first version of the files (only comments and two time limits have changed since).
 
@@ -52,7 +54,7 @@ SUMO at commit 922a869, sigma-rs 2.3.1 (ea4c0be, built with features `ask,parall
 
 Every test passes with one of the two. Like `COLREG_S1_1_STEP4`, `B_STEP4` needs the portfolio; the two stern-aspect steps need the portfolio and 300 seconds. `A_LINK1` is the opposite case: the default strategy proves it in 7 seconds and the portfolio does not, so a single command does not pass the whole folder. The file heads say which setting each of these needs.
 
-The printed proofs were checked by program for the facts of the scenario that they use (`gm_results.json`). The two decisive steps use the disputed premise: `A_STEP1` uses `(courseOverGround Mako 295 ...)`, `B_STEP3` uses `(courseOverGround Mako 210 ...)`. The check reads one-line facts only; negated facts such as the record are not listed by it. The proofs were not read one by one.
+The two decisive steps use the disputed premise: the proof of `A_STEP1` uses `(courseOverGround Mako 295 ...)`, and the proof of `B_STEP3` uses `(courseOverGround Mako 210 ...)`. Both can be seen in the records in [`../proofs`](../proofs).
 
 ## Results
 
@@ -80,9 +82,8 @@ The printed proofs were checked by program for the facts of the scenario that th
 
 ## Status of the evidence
 
-- The logs in `logs/` were made with the files in `tests_as_logged/`, except that the head of `GM_A_LINK1` there carries the note on the strategy, added after the runs. The files of this folder differ from those only in comment lines (`;;`). `check_logic.sh` shows this: it compares every test with the comment lines removed and prints one line per test.
-
-- The pass counts (default 39/42, portfolio 41/42) are those of the two logged runs in `logs/`, each made once on one machine. No independent rerun has been made.
+- The outcomes reported in the paper are those of the SigmaKEE and SystemOnTPTP runs in [`../proofs`](../proofs): 34 tests proved and 8 negative controls without a proof.
+- The pass counts of the development runs (default 39/42, portfolio 41/42) come from one run each on one machine. Some files of this folder carry notes from those runs on the strategy and time limit.
 - The 8 tests with the answer no pass because no proof was found in 60 seconds. That does not show that the query is false, and no countermodel was built.
 - A LINK test shows its result from the facts only if every test named under its lemmas is proved, and every test that those name.
 - Facts marked ASSUMPTION or MODEL ASSUMPTION in the test files are not findings of the report: Mako's believed course (295), the thresholds, the record, `canAvoidCrossingAhead`, and Mako's Rule 17 assessments.
